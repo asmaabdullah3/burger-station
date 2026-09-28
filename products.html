@@ -18,81 +18,40 @@
  
   <section class="hero">
     <h2>Everyday tech, honest prices.</h2>
-  </section>
- 
+  
   <section class="product-grid" id="featured-products">
+<input
+type="text"
+id="search-box"
+placeholder="search product..."
+>
+<button class="category-bth" data-category="All">ALL</button> 
 
-<div class="product">
-  <img src="image./as.jpg" alt="Business Laptop">
-  <h3>Business Laptop</h3>
-  <p>AED 3,499</p>
-  <button>Add to Cart</button>
-</div>
+<button class="category-bth" data-category="Computers">Computers</button> 
 
+<button class="category-bth" data-category="Accessories">Accessories</button> 
 
-  </section>
+<button class="category-bth" data-category="Phones">Phones</button> 
 
-
-  <section class="product-grid" id="featured-products">
-
-<div class="product">
-  <img src="image./cod.jpg" alt="Business Laptop">
-  <h3>Business Laptop</h3>
-  <p>AED 3,499</p>
-  <button>Add to Cart</button>
-</div>
-
+<button class="category-bth" data-category="Samsung Camera">Samsung Camera</button> 
 
   </section>
-  <section class="product-grid" id="featured-products">
 
-<div class="product">
-  <img src="image./hub.jpg" alt="Business Laptop">
-  <h3>Business Laptop</h3>
-  <p>AED 3,499</p>
-  <button>Add to Cart</button>
-</div>
+  <section class="sort-section">
+<select id="sort-select">
+  <option value="default">
+    sort by price
+  </option>
 
+  <option value="low-high">
+price: low-high    </option>
+  <option value="high-low">
+price=high to low  </option>
+</select>
 
-  </section>
-   </section>
-  <section class="product-grid" id="featured-products">
-
-<div class="product">
-  <img src="image./Is.jpg" alt="Business Laptop">
-  <h3>Business Laptop</h3>
-  <p>AED 3,499</p>
-  <button>Add to Cart</button>
-</div>
-
-
-  </section>
-    </section>
-  <section class="product-grid" id="featured-products">
-
-<div class="product">
-  <img src="image./os.jpg" alt="Business Laptop">
-  <h3>Business Laptop</h3>
-  <p>AED 3,499</p>
-  <button>Add to Cart</button>
-</div>
-
-
-  </section>
-    </section>
-  <section class="product-grid" id="featured-products">
-
-<div class="product">
-  <img src="image./smart.jpg" alt="Business Laptop">
-  <h3>Business Laptop</h3>
-  <p>AED 3,499</p>
-  <button>Add to Cart</button>
-</div>
-
-
-  </section>
-  <footer class="site-footer"><p>&copy; 2025 ShopNow.</p></footer>
+  <div id="product-list" class="product-grid"></div>
   <script src="js/app.js"></script>
+  </section>
 </body>
 </html>
 
