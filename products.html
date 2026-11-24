@@ -3,55 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopNow — Home</title>
+  <title>Burger Station - Products</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <header class="site-header">
-    <h1 class="logo">ShopNow</h1>
+    <h1 class="logo">Burger Station</h1>
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
       <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <span id="auth-nav-slot"></span>
     </nav>
   </header>
- 
-  <section class="hero">
-    <h2>Everyday tech, honest prices.</h2>
-  
-  <section class="product-grid" id="featured-products">
-<input
-type="text"
-id="search-box"
-placeholder="search product..."
+
+  <main>
+    <section class="hero">
+      <h2>Our Products</h2>
+      <p>Choose your favorite items!</p>
+    </section>
+
+    <section class="content">
+      <div class="product-controls">
+
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Search products..."
+          aria-label="Search products"
+        > 
+  <h3>Smart Product Search</h3>
+  <input
+  type="text"
+  id="smart-search"
+  placeholder="Try: laptop under 200"
 >
-<button class="category-bth" data-category="All">ALL</button> 
+<div id="smart-results"></div>
+      
 
-<button class="category-bth" data-category="burgers">burgers</button> 
+        <div id="category-filters"
+             class="category-filters">
+        </div>
 
-<button class="category-bth" data-category="meals">meals</button> 
+        <select id="sort-select"
+                aria-label="Sort products">
+          <option value="default">
+            Sort By Price
+          </option>
+          <option value="low-high">
+            Price: Low to High
+          </option>
+          <option value="high-low">
+            Price: High to Low
+          </option>
+        </select>
 
-<button class="category-bth" data-category="best seller">best seller</button> 
+      </div>
 
-<button class="category-bth" data-category=" potatos">potatos</button> 
+      <div id="product-list" class="product-grid"></div>
+    </section>
+  </main>
 
-  </section>
+  <footer class="site-footer">
+    <p>&copy; 2026 Burger Station.</p>
+  </footer>
 
-  <section class="sort-section">
-<select id="sort-select">
-  <option value="default">
-    sort by price
-  </option>
-
-  <option value="low-high">
-price: low-high    </option>
-  <option value="high-low">
-price=high to low  </option>
-</select>
-
-  <div id="product-list" class="product-grid"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/app.js"></script>
-  </section>
+
 </body>
 </html>
-
