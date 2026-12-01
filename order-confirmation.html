@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Station - Order Confirmation</title>
+</head>
+<body>
+  <h1>Order Confirmation</h1>
+  <h2>Thank you for your order!</h2>
+
+  <p>Order Number: <span id="order-number"></span></p>
+
+  <h3>Ordered Items</h3>
+  <div id="items">Loading...</div>
+
+  <h3>Total: AED <span id="order-total"></span></h3>
+
+  <a href="index.html">Back to Home</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    async function loadConfirmation() {
+      const orderId = new URLSearchParams(
+        window.location.search
+      ).get("id");
+
+      if (!orderId) {
+        document.getElementById("items").textContent =
+          "Order number is missing.";
+        return;
+      }
+
+      const { data: order, error: orderError } =
+        await supabaseClient
+          .from("orderr")
+          .select("order_id, total")
+          .eq("order_id", orderId)
+          .single();
+
+      const { data: items, error: itemsError } =
+        await supabaseClient
+          .from("orderr_item")
+          .select("quantity, price, product(name)")
+          .eq("order_id", orderId);
+
+      if (orderError || itemsError || !order) {
+        document.getElementById("items").textContent =
+          "Could not load order.";
+        return;
+      }
+
+      document.getElementById("order-number").textContent =
+        order.order_id;
+
+      document.getElementById("order-total").textContent =
+        Number(order.total).toFixed(2);
+
+      const container = document.getElementById("items");
+      container.replaceChildren();
+
+      items.forEach(item => {
+        const p = document.createElement("p");
+        const name = item.product?.name || "Product";
+
+        p.textContent =
+          name + " × " + item.quantity +
+          " — AED " +
+          (item.price * item.quantity).toFixed(2);
+
+        container.appendChild(p);
+      });
+    }
+
+    loadConfirmation();
+  </script>
+</body>
+</html> 
